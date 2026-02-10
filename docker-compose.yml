@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  # Server bound to 0.0.0.0 (accessible from host)
+  server-accessible:
+    build: .
+    container_name: test-server-accessible
+    ports:
+      - "3000:3000"
+    environment:
+      - HOST=0.0.0.0
+      - PORT=3000
+
+  # Server bound to localhost (NOT accessible from host)
+  server-localhost:
+    build: .
+    container_name: test-server-localhost
+    ports:
+      - "3001:3000"
+    environment:
+      - HOST=localhost
+      - PORT=3000
